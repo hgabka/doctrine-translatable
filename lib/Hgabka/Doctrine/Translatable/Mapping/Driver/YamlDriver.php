@@ -114,7 +114,7 @@ class YamlDriver extends FileDriver
      *
      * @return mixed
      */
-    protected function parse($file)
+    protected function parse($file): mixed
     {
         return Yaml::parse(file_get_contents($file));
     }

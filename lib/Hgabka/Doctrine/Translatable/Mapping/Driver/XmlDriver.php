@@ -155,7 +155,7 @@ class XmlDriver extends FileDriver
      *
      * @return mixed
      */
-    protected function parse($file)
+    protected function parse($file): string|false
     {
         return file_get_contents($file);
     }

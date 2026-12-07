@@ -57,7 +57,7 @@ class AttributeDriver implements DriverInterface
      *
      * @return TranslatableMetadata
      */
-    private function loadTranslatableMetadata(ReflectionClass $class)
+    private function loadTranslatableMetadata(ReflectionClass $class): \Hgabka\Doctrine\Translatable\Mapping\TranslatableMetadata
     {
         $classMetadata = new TranslatableMetadata($class->name);
 
@@ -96,7 +96,7 @@ class AttributeDriver implements DriverInterface
      *
      * @return TranslationMetadata
      */
-    private function loadTranslationMetadata(ReflectionClass $class)
+    private function loadTranslationMetadata(ReflectionClass $class): \Hgabka\Doctrine\Translatable\Mapping\TranslationMetadata
     {
         $classMetadata = new TranslationMetadata($class->name);
 

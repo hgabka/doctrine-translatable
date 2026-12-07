@@ -29,7 +29,7 @@ class DoctrineAdapter
      *
      * @return DriverInterface
      */
-    public static function fromRegistry(ManagerRegistry $registry)
+    public static function fromRegistry(ManagerRegistry $registry): \Metadata\Driver\DriverChain
     {
         $drivers = [];
         foreach ($registry->getManagers() as $manager) {
