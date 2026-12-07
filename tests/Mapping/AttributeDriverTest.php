@@ -11,7 +11,11 @@ use Hgabka\Doctrine\Translatable\Tests\Fixtures\ArticleTranslation;
 use Hgabka\Doctrine\Translatable\Tests\Fixtures\BrokenTranslatable;
 use Hgabka\Doctrine\Translatable\Tests\Fixtures\Plain;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
+/**
+ * @coversNothing
+ */
 class AttributeDriverTest extends TestCase
 {
     private AttributeDriver $driver;
@@ -23,12 +27,12 @@ class AttributeDriverTest extends TestCase
 
     public function testNonTranslatableClassHasNoMetadata(): void
     {
-        $this->assertNull($this->driver->loadMetadataForClass(new \ReflectionClass(Plain::class)));
+        $this->assertNull($this->driver->loadMetadataForClass(new ReflectionClass(Plain::class)));
     }
 
     public function testTranslatableMetadata(): void
     {
-        $metadata = $this->driver->loadMetadataForClass(new \ReflectionClass(Article::class));
+        $metadata = $this->driver->loadMetadataForClass(new ReflectionClass(Article::class));
 
         $this->assertInstanceOf(TranslatableMetadata::class, $metadata);
         $this->assertSame(ArticleTranslation::class, $metadata->targetEntity);
@@ -40,7 +44,7 @@ class AttributeDriverTest extends TestCase
 
     public function testTranslationMetadata(): void
     {
-        $metadata = $this->driver->loadMetadataForClass(new \ReflectionClass(ArticleTranslation::class));
+        $metadata = $this->driver->loadMetadataForClass(new ReflectionClass(ArticleTranslation::class));
 
         $this->assertInstanceOf(TranslationMetadata::class, $metadata);
         $this->assertSame(Article::class, $metadata->targetEntity);
@@ -51,7 +55,7 @@ class AttributeDriverTest extends TestCase
 
     public function testTranslatableWithoutTranslationsIsInvalid(): void
     {
-        $metadata = $this->driver->loadMetadataForClass(new \ReflectionClass(BrokenTranslatable::class));
+        $metadata = $this->driver->loadMetadataForClass(new ReflectionClass(BrokenTranslatable::class));
 
         $this->expectException(MappingException::class);
         $this->expectExceptionMessage('No translations specified for ' . BrokenTranslatable::class);

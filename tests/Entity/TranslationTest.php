@@ -6,13 +6,11 @@ use Hgabka\Doctrine\Translatable\Tests\Fixtures\Article;
 use Hgabka\Doctrine\Translatable\Tests\Fixtures\ArticleTranslation;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class TranslationTest extends TestCase
 {
-    private function translation(string $locale): ArticleTranslation
-    {
-        return (new ArticleTranslation())->setLocale($locale);
-    }
-
     public function testAddTranslationIndexesByLocaleAndSetsOwner(): void
     {
         $article = new Article();
@@ -85,5 +83,10 @@ class TranslationTest extends TestCase
         $translation = $this->translation('hu')->setTitle('')->setTags([]);
 
         $this->assertTrue($translation->isEmpty());
+    }
+
+    private function translation(string $locale): ArticleTranslation
+    {
+        return (new ArticleTranslation())->setLocale($locale);
     }
 }

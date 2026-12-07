@@ -2,6 +2,8 @@
 
 namespace Hgabka\Doctrine\Translatable\Mapping;
 
-class MappingException extends \Exception
+use Exception;
+
+class MappingException extends Exception
 {
 }

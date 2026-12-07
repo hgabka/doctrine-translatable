@@ -2,15 +2,23 @@
 
 namespace Hgabka\Doctrine\Translatable\Entity;
 
+use Countable;
 use Doctrine\ORM\Mapping as ORM;
 use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
 use Hgabka\Doctrine\Translatable\TranslatableInterface;
+use ReflectionClass;
+
+use function count;
+use function in_array;
+use function is_array;
 
 trait TranslationTrait
 {
     /**
      * @ORM\Id
+     *
      * @ORM\GeneratedValue(strategy="IDENTITY")
+     *
      * @ORM\Column(name="id", type="integer")
      */
     #[ORM\Id]
@@ -20,6 +28,7 @@ trait TranslationTrait
 
     /**
      * @ORM\Column(name="locale", type="string")
+     *
      * @Hgabka\Locale
      */
     #[ORM\Column(name: 'locale', type: 'string')]
@@ -104,10 +113,10 @@ trait TranslationTrait
      */
     public function isEmpty(): bool
     {
-        $reflection = new \ReflectionClass($this);
+        $reflection = new ReflectionClass($this);
 
         foreach ($reflection->getProperties() as $property) {
-            if (\in_array($property->getName(), ['id', 'locale', 'translatable'], true)) {
+            if (in_array($property->getName(), ['id', 'locale', 'translatable'], true)) {
                 continue;
             }
 
@@ -121,11 +130,11 @@ trait TranslationTrait
                 continue;
             }
 
-            if (\is_array($value) && [] === $value) {
+            if (is_array($value) && [] === $value) {
                 continue;
             }
 
-            if ($value instanceof \Countable && 0 === \count($value)) {
+            if ($value instanceof Countable && 0 === count($value)) {
                 continue;
             }
 

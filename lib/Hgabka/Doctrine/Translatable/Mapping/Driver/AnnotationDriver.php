@@ -16,6 +16,7 @@ use Hgabka\Doctrine\Translatable\TranslatableInterface;
 use Hgabka\Doctrine\Translatable\TranslationInterface;
 use Metadata\ClassMetadata;
 use Metadata\Driver\DriverInterface;
+use ReflectionClass;
 
 /**
  * Load translation metadata from annotations
@@ -41,7 +42,7 @@ class AnnotationDriver implements DriverInterface
     /**
      * {@inheritdoc}
      */
-    public function loadMetadataForClass(\ReflectionClass $class): ?ClassMetadata
+    public function loadMetadataForClass(ReflectionClass $class): ?ClassMetadata
     {
         if ($class->implementsInterface(TranslatableInterface::class)) {
             return $this->loadTranslatableMetadata($class);
@@ -57,11 +58,11 @@ class AnnotationDriver implements DriverInterface
     /**
      * Load metadata for a translatable class
      *
-     * @param \ReflectionClass $class
+     * @param ReflectionClass $class
      *
      * @return TranslatableMetadata
      */
-    private function loadTranslatableMetadata(\ReflectionClass $class)
+    private function loadTranslatableMetadata(ReflectionClass $class)
     {
         $classMetadata = new TranslatableMetadata($class->name);
 
@@ -96,11 +97,11 @@ class AnnotationDriver implements DriverInterface
     /**
      * Load metadata for a translation class
      *
-     * @param \ReflectionClass $class
+     * @param ReflectionClass $class
      *
      * @return TranslationMetadata
      */
-    private function loadTranslationMetadata(\ReflectionClass $class)
+    private function loadTranslationMetadata(ReflectionClass $class)
     {
         $classMetadata = new TranslationMetadata($class->name);
 

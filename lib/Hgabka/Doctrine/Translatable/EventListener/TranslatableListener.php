@@ -3,7 +3,6 @@
 namespace Hgabka\Doctrine\Translatable\EventListener;
 
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
-
 use Doctrine\ORM\Event\LifecycleEventArgs;
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Doctrine\ORM\Event\PostLoadEventArgs;
@@ -16,7 +15,6 @@ use Hgabka\Doctrine\Translatable\TranslationInterface;
 use Metadata\MetadataFactory;
 use ReflectionClass;
 use ReflectionProperty;
-
 
 #[AsDoctrineListener(event: Events::loadClassMetadata, priority: 255)]
 #[AsDoctrineListener(event: Events::postLoad, priority: 255)]
@@ -42,7 +40,9 @@ class TranslatableListener
      *
      * @param MetadataFactory $factory
      */
-    public function __construct(private readonly MetadataFactory $metadataFactory) {}
+    public function __construct(private readonly MetadataFactory $metadataFactory)
+    {
+    }
 
     /**
      * Get the current locale

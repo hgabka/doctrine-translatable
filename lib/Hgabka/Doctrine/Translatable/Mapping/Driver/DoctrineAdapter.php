@@ -3,17 +3,19 @@
 namespace Hgabka\Doctrine\Translatable\Mapping\Driver;
 
 use Doctrine\Bundle\DoctrineBundle\Mapping\MappingDriver as BundleMappingDriver;
-use Doctrine\Persistence\ManagerRegistry;
-use Doctrine\Persistence\ObjectManager;
 use Doctrine\ORM\Mapping\Driver\AnnotationDriver as DoctrineAnnotationDriver;
 use Doctrine\ORM\Mapping\Driver\AttributeDriver as DoctrineAttributeDriver;
 use Doctrine\ORM\Mapping\Driver\FileDriver as DoctrineFileDriver;
 use Doctrine\ORM\Mapping\Driver\SimplifiedXmlDriver;
 use Doctrine\ORM\Mapping\Driver\SimplifiedYamlDriver;
+use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\Persistence\Mapping\Driver\MappingDriver;
 use Doctrine\Persistence\Mapping\Driver\MappingDriverChain;
+use Doctrine\Persistence\ObjectManager;
+use InvalidArgumentException;
 use Metadata\Driver\DriverChain;
 use Metadata\Driver\DriverInterface;
+use ReflectionClass;
 
 /**
  * Adapt a Doctrine metadata driver
@@ -81,7 +83,7 @@ class DoctrineAdapter
         }
 
         if ($omDriver instanceof DoctrineFileDriver) {
-            $reflClass = new \ReflectionClass($omDriver);
+            $reflClass = new ReflectionClass($omDriver);
 
             $driverName = $reflClass->getShortName();
             if ($omDriver instanceof SimplifiedYamlDriver || $omDriver instanceof SimplifiedXmlDriver) {
@@ -95,6 +97,6 @@ class DoctrineAdapter
             }
         }
 
-        throw new \InvalidArgumentException('Cannot adapt Doctrine driver of class ' . get_class($omDriver));
+        throw new InvalidArgumentException('Cannot adapt Doctrine driver of class ' . $omDriver::class);
     }
 }

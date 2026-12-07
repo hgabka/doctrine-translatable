@@ -2,6 +2,7 @@
 
 namespace Hgabka\Doctrine\Translatable\Mapping;
 
+use InvalidArgumentException;
 use Metadata\MergeableClassMetadata;
 use Metadata\MergeableInterface;
 
@@ -37,7 +38,7 @@ class TranslatableMetadata extends MergeableClassMetadata
      *
      * @return void
      */
-    public function validate()
+    public function validate(): void
     {
         if (!$this->translations) {
             throw new MappingException(sprintf('No translations specified for %s', $this->name));
@@ -54,7 +55,7 @@ class TranslatableMetadata extends MergeableClassMetadata
     public function merge(MergeableInterface $object): void
     {
         if (!$object instanceof self) {
-            throw new \InvalidArgumentException(sprintf('$object must be an instance of %s.', __CLASS__));
+            throw new InvalidArgumentException(sprintf('$object must be an instance of %s.', __CLASS__));
         }
 
         parent::merge($object);
@@ -100,7 +101,7 @@ class TranslatableMetadata extends MergeableClassMetadata
             $currentLocale,
             $fallbackLocale,
             $translations,
-            $parent
+            $parent,
         ] = unserialize($str);
 
         parent::unserialize($parent);

@@ -15,6 +15,9 @@ use Hgabka\Doctrine\Translatable\Tests\Fixtures\Plain;
 use Metadata\MetadataFactory;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * @coversNothing
+ */
 class TranslatableListenerTest extends TestCase
 {
     private TranslatableListener $listener;
@@ -22,20 +25,6 @@ class TranslatableListenerTest extends TestCase
     protected function setUp(): void
     {
         $this->listener = new TranslatableListener(new MetadataFactory(new AttributeDriver()));
-    }
-
-    private function classMetadata(string $class): ClassMetadata
-    {
-        $metadata = new ClassMetadata($class);
-        $metadata->initializeReflection(new RuntimeReflectionService());
-        $metadata->mapField(['fieldName' => 'id', 'type' => 'integer', 'id' => true]);
-
-        return $metadata;
-    }
-
-    private function loadEvent(ClassMetadata $metadata): LoadClassMetadataEventArgs
-    {
-        return new LoadClassMetadataEventArgs($metadata, $this->createStub(EntityManagerInterface::class));
     }
 
     public function testLocalesHaveDefaultsAndAreFluent(): void
@@ -109,5 +98,19 @@ class TranslatableListenerTest extends TestCase
         $first = $this->listener->getTranslatableMetadata(Article::class);
 
         $this->assertSame($first, $this->listener->getTranslatableMetadata(Article::class));
+    }
+
+    private function classMetadata(string $class): ClassMetadata
+    {
+        $metadata = new ClassMetadata($class);
+        $metadata->initializeReflection(new RuntimeReflectionService());
+        $metadata->mapField(['fieldName' => 'id', 'type' => 'integer', 'id' => true]);
+
+        return $metadata;
+    }
+
+    private function loadEvent(ClassMetadata $metadata): LoadClassMetadataEventArgs
+    {
+        return new LoadClassMetadataEventArgs($metadata, $this->createStub(EntityManagerInterface::class));
     }
 }

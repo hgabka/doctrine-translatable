@@ -2,6 +2,7 @@
 
 namespace Hgabka\Doctrine\Translatable\Mapping\Driver;
 
+use Exception;
 use Hgabka\Doctrine\Translatable\Mapping\PropertyMetadata;
 use Hgabka\Doctrine\Translatable\Mapping\TranslatableMetadata;
 use Hgabka\Doctrine\Translatable\Mapping\TranslationMetadata;
@@ -18,7 +19,7 @@ class XmlDriver extends FileDriver
      * @param string $className
      * @param mixed  $config
      *
-     * @throws \Exception
+     * @throws Exception
      *
      * @return null|TranslatableMetadata
      */
@@ -38,7 +39,7 @@ class XmlDriver extends FileDriver
         }
 
         if (1 < count($nodeList)) {
-            throw new \Exception('Configuration defined twice');
+            throw new Exception('Configuration defined twice');
         }
 
         $node = $nodeList[0];
@@ -86,7 +87,7 @@ class XmlDriver extends FileDriver
      * @param string $className
      * @param mixed  $config
      *
-     * @throws \Exception
+     * @throws Exception
      *
      * @return null|TranslationMetadata
      */
@@ -105,7 +106,7 @@ class XmlDriver extends FileDriver
         }
 
         if (1 < count($nodeList)) {
-            throw new \Exception('Configuration defined twice');
+            throw new Exception('Configuration defined twice');
         }
 
         $nodeTranslatable = $nodeList[0];

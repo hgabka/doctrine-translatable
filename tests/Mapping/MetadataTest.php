@@ -8,16 +8,16 @@ use Hgabka\Doctrine\Translatable\Mapping\TranslatableMetadata;
 use Hgabka\Doctrine\Translatable\Mapping\TranslationMetadata;
 use Hgabka\Doctrine\Translatable\Tests\Fixtures\Article;
 use Hgabka\Doctrine\Translatable\Tests\Fixtures\ArticleTranslation;
+use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use ReflectionClass;
 
+/**
+ * @coversNothing
+ */
 class MetadataTest extends TestCase
 {
-    private function load(string $class)
-    {
-        return (new AttributeDriver())->loadMetadataForClass(new \ReflectionClass($class));
-    }
-
     public function testTranslatableMetadataRequiresTargetEntity(): void
     {
         $metadata = $this->load(Article::class);
@@ -76,7 +76,7 @@ class MetadataTest extends TestCase
 
     public function testMergeRejectsOtherMetadataTypes(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
+        $this->expectException(InvalidArgumentException::class);
         (new TranslatableMetadata(Article::class))->merge(new TranslationMetadata(ArticleTranslation::class));
     }
 
@@ -90,5 +90,10 @@ class MetadataTest extends TestCase
         $this->assertSame(Article::class, $copy->targetEntity);
         $this->assertSame('id', $copy->referencedColumnName);
         $this->assertSame('translatable', $copy->translatable->name);
+    }
+
+    private function load(string $class)
+    {
+        return (new AttributeDriver())->loadMetadataForClass(new ReflectionClass($class));
     }
 }

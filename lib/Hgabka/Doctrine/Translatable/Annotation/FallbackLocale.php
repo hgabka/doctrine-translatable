@@ -2,6 +2,8 @@
 
 namespace Hgabka\Doctrine\Translatable\Annotation;
 
+use Attribute;
+
 /**
  * CurrentTranslation annotation
  *
@@ -11,7 +13,7 @@ namespace Hgabka\Doctrine\Translatable\Annotation;
  * @Annotation
  * @Target("PROPERTY")
  */
-#[\Attribute(\Attribute::TARGET_PROPERTY)]
+#[Attribute(Attribute::TARGET_PROPERTY)]
 class FallbackLocale
 {
 }

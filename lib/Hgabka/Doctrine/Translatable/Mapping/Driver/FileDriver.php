@@ -8,6 +8,7 @@ use Hgabka\Doctrine\Translatable\Mapping\TranslatableMetadata;
 use Hgabka\Doctrine\Translatable\Mapping\TranslationMetadata;
 use Metadata\ClassMetadata;
 use Metadata\Driver\DriverInterface;
+use ReflectionClass;
 
 /**
  * FileDriver provides the base methods to read mapping information from a file.
@@ -27,11 +28,11 @@ abstract class FileDriver implements DriverInterface
     }
 
     /**
-     * @param \ReflectionClass $class
+     * @param ReflectionClass $class
      *
-     * @return \Metadata\ClassMetadata
+     * @return ClassMetadata
      */
-    public function loadMetadataForClass(\ReflectionClass $class): ?ClassMetadata
+    public function loadMetadataForClass(ReflectionClass $class): ?ClassMetadata
     {
         if ($class->implementsInterface('Hgabka\\Doctrine\\Translatable\\TranslatableInterface')) {
             return $this->loadTranslatableMetadata($class->name, $this->readMapping($class->name));

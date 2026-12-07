@@ -17,7 +17,9 @@ abstract class AbstractTranslation implements TranslationInterface
      * ID
      *
      * @ORM\Id
+     *
      * @ORM\GeneratedValue(strategy="IDENTITY")
+     *
      * @ORM\Column(name="id", type="integer")
      */
     #[ORM\Id]
@@ -36,6 +38,7 @@ abstract class AbstractTranslation implements TranslationInterface
      * Locale
      *
      * @ORM\Column(name="locale", type="string")
+     *
      * @Hgabka\Locale
      */
     #[Hgabka\Locale]
