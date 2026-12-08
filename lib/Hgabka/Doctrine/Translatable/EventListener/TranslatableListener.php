@@ -3,7 +3,6 @@
 namespace Hgabka\Doctrine\Translatable\EventListener;
 
 use Doctrine\Bundle\DoctrineBundle\Attribute\AsDoctrineListener;
-use Doctrine\ORM\Event\LifecycleEventArgs;
 use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Doctrine\ORM\Event\PostLoadEventArgs;
 use Doctrine\ORM\Events;
@@ -35,11 +34,6 @@ class TranslatableListener
      */
     private array $cache = [];
 
-    /**
-     * Constructor
-     *
-     * @param MetadataFactory $factory
-     */
     public function __construct(private readonly MetadataFactory $metadataFactory)
     {
     }
@@ -132,7 +126,7 @@ class TranslatableListener
      *
      * @param string $className
      *
-     * @return TranslatableMetadata|TranslationMetadata
+     * @return null|TranslatableMetadata|TranslationMetadata
      */
     public function getTranslatableMetadata(string $className): mixed
     {
@@ -156,7 +150,7 @@ class TranslatableListener
     /**
      * Load translations
      *
-     * @param LifecycleEventArgs $args
+     * @param PostLoadEventArgs $args
      *
      * @return void
      */

@@ -33,7 +33,7 @@ class MetadataTest extends TestCase
     {
         $metadata = $this->load(ArticleTranslation::class);
         $metadata->locale = $metadata->translatable; // validate() only checks truthiness
-        $metadata->$field = null;
+        $metadata->$field = 'referencedColumnName' === $field ? '' : null;
 
         $this->expectException(MappingException::class);
         $this->expectExceptionMessage($message);

@@ -23,10 +23,10 @@ class XmlDriver extends FileDriver
      *
      * @return null|TranslatableMetadata
      */
-    protected function loadTranslatableMetadata($className, $config)
+    protected function loadTranslatableMetadata(string $className, mixed $config): ?TranslatableMetadata
     {
         if (!$config) {
-            return;
+            return null;
         }
 
         $xml = new SimpleXMLElement($config);
@@ -35,7 +35,7 @@ class XmlDriver extends FileDriver
 
         $nodeList = $xml->xpath('//hgabka:translatable');
         if (0 === count($nodeList)) {
-            return;
+            return null;
         }
 
         if (1 < count($nodeList)) {
@@ -91,10 +91,10 @@ class XmlDriver extends FileDriver
      *
      * @return null|TranslationMetadata
      */
-    protected function loadTranslationMetadata($className, $config)
+    protected function loadTranslationMetadata(string $className, mixed $config): ?TranslationMetadata
     {
         if (!$config) {
-            return;
+            return null;
         }
 
         $xml = new SimpleXMLElement($config);
@@ -102,7 +102,7 @@ class XmlDriver extends FileDriver
         $nodeList = $xml->xpath('//hgabka:translatable');
 
         if (0 === count($nodeList)) {
-            return;
+            return null;
         }
 
         if (1 < count($nodeList)) {
@@ -112,7 +112,7 @@ class XmlDriver extends FileDriver
         $nodeTranslatable = $nodeList[0];
         $translatableField = (string) $nodeTranslatable['field'];
         $translatableTargetEntity = (string) $nodeTranslatable['target-entity'];
-        $translatableReferencedColumnName = (string) $nodeTranslatable['referenced-column-name'] ?? 'id';
+        $translatableReferencedColumnName = (string) $nodeTranslatable['referenced-column-name'] ?: 'id';
         $locale = (string) $nodeTranslatable['locale'];
 
         $classMetadata = new TranslationMetadata($className);
@@ -123,7 +123,7 @@ class XmlDriver extends FileDriver
             !empty($translatableField) ? $translatableField : 'translatable'
         );
 
-        $targetEntity = 'Translation' === substr($className, -11) ? substr($className, 0, -11) : null;
+        $targetEntity = str_ends_with($className, 'Translation') ? substr($className, 0, -11) : null;
 
         $classMetadata->targetEntity = !empty($translatableTargetEntity) ? $translatableTargetEntity : $targetEntity;
         $classMetadata->referencedColumnName = $translatableReferencedColumnName;
@@ -155,7 +155,7 @@ class XmlDriver extends FileDriver
      *
      * @return mixed
      */
-    protected function parse($file): string|false
+    protected function parse(string $file): string|false
     {
         return file_get_contents($file);
     }
