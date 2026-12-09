@@ -3,7 +3,6 @@
 namespace Hgabka\Doctrine\Translatable\Mapping\Driver;
 
 use Doctrine\Common\Annotations\Reader;
-use Doctrine\Persistence\Mapping\ClassMetadataFactory;
 use Hgabka\Doctrine\Translatable\Annotation\CurrentLocale;
 use Hgabka\Doctrine\Translatable\Annotation\FallbackLocale;
 use Hgabka\Doctrine\Translatable\Annotation\Locale;
@@ -23,20 +22,8 @@ use ReflectionClass;
  */
 class AnnotationDriver implements DriverInterface
 {
-    /**
-     * @var Reader
-     */
-    private $reader;
-
-    /**
-     * Constructor
-     *
-     * @param Reader               $reader
-     * @param ClassMetadataFactory $factory Doctrine's metadata factory
-     */
-    public function __construct(Reader $reader)
+    public function __construct(private readonly Reader $reader)
     {
-        $this->reader = $reader;
     }
 
     /**
@@ -62,7 +49,7 @@ class AnnotationDriver implements DriverInterface
      *
      * @return TranslatableMetadata
      */
-    private function loadTranslatableMetadata(ReflectionClass $class): \Hgabka\Doctrine\Translatable\Mapping\TranslatableMetadata
+    private function loadTranslatableMetadata(ReflectionClass $class): TranslatableMetadata
     {
         $classMetadata = new TranslatableMetadata($class->name);
 
@@ -101,7 +88,7 @@ class AnnotationDriver implements DriverInterface
      *
      * @return TranslationMetadata
      */
-    private function loadTranslationMetadata(ReflectionClass $class): \Hgabka\Doctrine\Translatable\Mapping\TranslationMetadata
+    private function loadTranslationMetadata(ReflectionClass $class): TranslationMetadata
     {
         $classMetadata = new TranslationMetadata($class->name);
 
@@ -111,7 +98,7 @@ class AnnotationDriver implements DriverInterface
             }
 
             $propertyMetadata = new PropertyMetadata($class->name, $property->getName());
-            $targetEntity = 'Translation' === substr($class->name, -11) ? substr($class->name, 0, -11) : null;
+            $targetEntity = str_ends_with($class->name, 'Translation') ? substr($class->name, 0, -11) : null;
 
             if ($annot = $this->reader->getPropertyAnnotation($property, Translatable::class)) {
                 $classMetadata->targetEntity = $annot->targetEntity ?? $targetEntity;

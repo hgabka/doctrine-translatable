@@ -22,13 +22,13 @@ class YamlDriver extends FileDriver
      *
      * @return null|TranslatableMetadata
      */
-    protected function loadTranslatableMetadata($className, $config)
+    protected function loadTranslatableMetadata(string $className, mixed $config): ?TranslatableMetadata
     {
         if (!isset($config[$className])
             || !isset($config[$className]['hgabka'])
             || !array_key_exists('translatable', $config[$className]['hgabka'])
         ) {
-            return;
+            return null;
         }
 
         $classMetadata = new TranslatableMetadata($className);
@@ -73,13 +73,13 @@ class YamlDriver extends FileDriver
      *
      * @return null|TranslationMetadata
      */
-    protected function loadTranslationMetadata($className, $config)
+    protected function loadTranslationMetadata(string $className, mixed $config): ?TranslationMetadata
     {
         if (!isset($config[$className])
             || !isset($config[$className]['hgabka'])
             || !array_key_exists('translatable', $config[$className]['hgabka'])
         ) {
-            return;
+            return null;
         }
 
         $classMetadata = new TranslationMetadata($className);
@@ -92,7 +92,7 @@ class YamlDriver extends FileDriver
             $translatable['field'] ?? 'translatable'
         );
 
-        $targetEntity = 'Translation' === substr($className, -11) ? substr($className, 0, -11) : null;
+        $targetEntity = str_ends_with($className, 'Translation') ? substr($className, 0, -11) : null;
 
         $classMetadata->targetEntity = $translatable['targetEntity'] ?? $targetEntity;
         $classMetadata->referencedColumnName = $translatable['referencedColumnName'] ?? 'id';
@@ -114,7 +114,7 @@ class YamlDriver extends FileDriver
      *
      * @return mixed
      */
-    protected function parse($file): mixed
+    protected function parse(string $file): mixed
     {
         return Yaml::parse(file_get_contents($file));
     }

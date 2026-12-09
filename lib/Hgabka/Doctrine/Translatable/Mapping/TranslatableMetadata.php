@@ -13,25 +13,13 @@ use Metadata\MergeableInterface;
  */
 class TranslatableMetadata extends MergeableClassMetadata
 {
-    /**
-     * @var string
-     */
-    public $targetEntity;
+    public ?string $targetEntity = null;
 
-    /**
-     * @var PropertyMetadata
-     */
-    public $currentLocale;
+    public ?PropertyMetadata $currentLocale = null;
 
-    /**
-     * @var PropertyMetadata
-     */
-    public $fallbackLocale;
+    public ?PropertyMetadata $fallbackLocale = null;
 
-    /**
-     * @var PropertyMetadata
-     */
-    public $translations;
+    public ?PropertyMetadata $translations = null;
 
     /**
      * Validate the metadata
@@ -84,9 +72,9 @@ class TranslatableMetadata extends MergeableClassMetadata
     {
         return serialize([
             $this->targetEntity,
-            $this->currentLocale ? $this->currentLocale->name : null,
-            $this->fallbackLocale ? $this->fallbackLocale->name : null,
-            $this->translations ? $this->translations->name : null,
+            $this->currentLocale?->name,
+            $this->fallbackLocale?->name,
+            $this->translations?->name,
             parent::serialize(),
         ]);
     }

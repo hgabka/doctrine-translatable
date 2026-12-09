@@ -30,7 +30,7 @@ abstract class AbstractTranslatable implements TranslatableInterface
     /**
      * Get the translations
      *
-     * @return ArrayCollection
+     * @return null|array<string, TranslationInterface>|Collection<string, TranslationInterface>
      */
     public function getTranslations(): Collection|array|null
     {

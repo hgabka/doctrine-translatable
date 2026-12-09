@@ -17,21 +17,10 @@ use ReflectionClass;
  */
 abstract class FileDriver implements DriverInterface
 {
-    /**
-     * Constructor
-     *
-     * @param FileLocator $locator
-     */
-    public function __construct(FileLocator $locator)
+    public function __construct(protected readonly FileLocator $locator)
     {
-        $this->locator = $locator;
     }
 
-    /**
-     * @param ReflectionClass $class
-     *
-     * @return ClassMetadata
-     */
     public function loadMetadataForClass(ReflectionClass $class): ?ClassMetadata
     {
         if ($class->implementsInterface('Hgabka\\Doctrine\\Translatable\\TranslatableInterface')) {
@@ -52,14 +41,13 @@ abstract class FileDriver implements DriverInterface
      *
      * @return null|string
      */
-    protected function getMappingFile($className)
+    protected function getMappingFile(string $className): ?string
     {
         try {
             return $this->locator->findMappingFile($className);
-        } catch (MappingException $e) {
+        } catch (MappingException) {
+            return null;
         }
-
-        return null;
     }
 
     /**
@@ -70,7 +58,7 @@ abstract class FileDriver implements DriverInterface
      *
      * @return null|TranslatableMetadata
      */
-    abstract protected function loadTranslatableMetadata($className, $config);
+    abstract protected function loadTranslatableMetadata(string $className, mixed $config): ?TranslatableMetadata;
 
     /**
      * Load metadata for a translation class
@@ -80,7 +68,7 @@ abstract class FileDriver implements DriverInterface
      *
      * @return null|TranslationMetadata
      */
-    abstract protected function loadTranslationMetadata($className, $config);
+    abstract protected function loadTranslationMetadata(string $className, mixed $config): ?TranslationMetadata;
 
     /**
      * Parses the given mapping file.
@@ -89,7 +77,7 @@ abstract class FileDriver implements DriverInterface
      *
      * @return mixed
      */
-    abstract protected function parse($file);
+    abstract protected function parse(string $file): mixed;
 
     /**
      * Reads the configuration for the given classname.
@@ -98,7 +86,7 @@ abstract class FileDriver implements DriverInterface
      *
      * @return null|mixed
      */
-    private function readMapping($className)
+    private function readMapping(string $className): mixed
     {
         $file = $this->getMappingFile($className);
 
