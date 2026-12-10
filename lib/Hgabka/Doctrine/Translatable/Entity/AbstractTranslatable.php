@@ -24,15 +24,17 @@ abstract class AbstractTranslatable implements TranslatableInterface
      * Translations
      *
      * Mapping provided by implementation
+     *
+     * @var Collection<string, TranslationInterface>
      */
-    protected Collection|array|null $translations;
+    protected Collection $translations;
 
     /**
      * Get the translations
      *
-     * @return null|array<string, TranslationInterface>|Collection<string, TranslationInterface>
+     * @return Collection<string, TranslationInterface>
      */
-    public function getTranslations(): Collection|array|null
+    public function getTranslations(): Collection
     {
         return $this->translations;
     }
@@ -64,7 +66,7 @@ abstract class AbstractTranslatable implements TranslatableInterface
     public function removeTranslation(TranslationInterface $translation): self
     {
         if ($this->translations->removeElement($translation)) {
-            $translation->setTranslatable(null);
+            $translation->setTranslatable();
         }
 
         return $this;

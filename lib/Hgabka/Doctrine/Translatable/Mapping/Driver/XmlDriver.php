@@ -11,17 +11,12 @@ use SimpleXMLElement;
 /**
  * @author Gonzalo Vilaseca <gvilaseca@reiss.co.uk>
  */
-class XmlDriver extends FileDriver
+readonly class XmlDriver extends FileDriver
 {
     /**
      * Load metadata for a translatable class
      *
-     * @param string $className
-     * @param mixed  $config
-     *
      * @throws Exception
-     *
-     * @return null|TranslatableMetadata
      */
     protected function loadTranslatableMetadata(string $className, mixed $config): ?TranslatableMetadata
     {
@@ -33,7 +28,7 @@ class XmlDriver extends FileDriver
 
         $xml->registerXPathNamespace('hgabka', 'hgabka');
 
-        $nodeList = $xml->xpath('//hgabka:translatable');
+        $nodeList = $xml->xpath('//hgabka:translatable') ?: [];
         if (0 === count($nodeList)) {
             return null;
         }
@@ -84,12 +79,7 @@ class XmlDriver extends FileDriver
     /**
      * Load metadata for a translation class
      *
-     * @param string $className
-     * @param mixed  $config
-     *
      * @throws Exception
-     *
-     * @return null|TranslationMetadata
      */
     protected function loadTranslationMetadata(string $className, mixed $config): ?TranslationMetadata
     {
@@ -99,7 +89,7 @@ class XmlDriver extends FileDriver
 
         $xml = new SimpleXMLElement($config);
         $xml->registerXPathNamespace('hgabka', 'hgabka');
-        $nodeList = $xml->xpath('//hgabka:translatable');
+        $nodeList = $xml->xpath('//hgabka:translatable') ?: [];
 
         if (0 === count($nodeList)) {
             return null;
@@ -150,13 +140,11 @@ class XmlDriver extends FileDriver
 
     /**
      * Parses the given mapping file.
-     *
-     * @param string $file
-     *
-     * @return mixed
      */
-    protected function parse(string $file): string|false
+    protected function parse(string $file): ?string
     {
-        return file_get_contents($file);
+        $content = file_get_contents($file);
+
+        return false === $content ? null : $content;
     }
 }

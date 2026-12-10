@@ -12,15 +12,10 @@ use Symfony\Component\Yaml\Yaml;
  *
  * @author Joris van de Sande <joris.van.de.sande@freshheads.com>
  */
-class YamlDriver extends FileDriver
+readonly class YamlDriver extends FileDriver
 {
     /**
      * Load metadata for a translatable class
-     *
-     * @param string $className
-     * @param mixed  $config
-     *
-     * @return null|TranslatableMetadata
      */
     protected function loadTranslatableMetadata(string $className, mixed $config): ?TranslatableMetadata
     {
@@ -67,11 +62,6 @@ class YamlDriver extends FileDriver
 
     /**
      * Load metadata for a translation class
-     *
-     * @param string $className
-     * @param mixed  $config
-     *
-     * @return null|TranslationMetadata
      */
     protected function loadTranslationMetadata(string $className, mixed $config): ?TranslationMetadata
     {
@@ -109,13 +99,9 @@ class YamlDriver extends FileDriver
 
     /**
      * Parses the given mapping file.
-     *
-     * @param string $file
-     *
-     * @return mixed
      */
     protected function parse(string $file): mixed
     {
-        return Yaml::parse(file_get_contents($file));
+        return Yaml::parseFile($file);
     }
 }

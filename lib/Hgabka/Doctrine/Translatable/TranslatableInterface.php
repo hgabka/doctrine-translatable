@@ -7,4 +7,7 @@ namespace Hgabka\Doctrine\Translatable;
  */
 interface TranslatableInterface
 {
+    public function addTranslation(TranslationInterface $translation): self;
+
+    public function removeTranslation(TranslationInterface $translation): self;
 }

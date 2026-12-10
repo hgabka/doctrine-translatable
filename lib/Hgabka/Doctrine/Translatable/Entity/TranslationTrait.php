@@ -7,10 +7,10 @@ use Doctrine\ORM\Mapping as ORM;
 use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
 use Hgabka\Doctrine\Translatable\TranslatableInterface;
 use ReflectionClass;
+use ReflectionException;
 
 use function count;
 use function in_array;
-use function is_array;
 
 trait TranslationTrait
 {
@@ -37,8 +37,6 @@ trait TranslationTrait
 
     /**
      * Get the ID
-     *
-     * @return int
      */
     public function getId(): ?int
     {
@@ -84,8 +82,6 @@ trait TranslationTrait
 
     /**
      * Get the locale
-     *
-     * @return string
      */
     public function getLocale(): ?string
     {
@@ -110,6 +106,8 @@ trait TranslationTrait
      * Whether this translation has no actual content filled in, besides
      * the id/locale/translatable bookkeeping fields. Used by a2lix's
      * TranslationsType to discard empty, non-required locale translations.
+     *
+     * @throws ReflectionException
      */
     public function isEmpty(): bool
     {
@@ -130,7 +128,7 @@ trait TranslationTrait
                 continue;
             }
 
-            if (is_array($value) && [] === $value) {
+            if ([] === $value) {
                 continue;
             }
 

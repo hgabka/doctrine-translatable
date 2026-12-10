@@ -9,8 +9,6 @@ trait TranslatableTrait
 {
     /**
      * Get the translations
-     *
-     * @return ArrayCollection
      */
     public function getTranslations(): Collection|array|null
     {
@@ -44,7 +42,7 @@ trait TranslatableTrait
     public function removeTranslation(TranslationInterface $translation): self
     {
         if ($this->translations->removeElement($translation)) {
-            $translation->setTranslatable(null);
+            $translation->setTranslatable();
         }
 
         return $this;
