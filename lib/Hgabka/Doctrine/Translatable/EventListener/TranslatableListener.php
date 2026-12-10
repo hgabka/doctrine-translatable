@@ -7,12 +7,15 @@ use Doctrine\ORM\Event\LoadClassMetadataEventArgs;
 use Doctrine\ORM\Event\PostLoadEventArgs;
 use Doctrine\ORM\Events;
 use Doctrine\ORM\Mapping\ClassMetadata;
+use Doctrine\ORM\Mapping\MappingException as OrmMappingException;
+use Hgabka\Doctrine\Translatable\Mapping\MappingException;
 use Hgabka\Doctrine\Translatable\Mapping\TranslatableMetadata;
 use Hgabka\Doctrine\Translatable\Mapping\TranslationMetadata;
 use Hgabka\Doctrine\Translatable\TranslatableInterface;
 use Hgabka\Doctrine\Translatable\TranslationInterface;
 use Metadata\MetadataFactory;
 use ReflectionClass;
+use ReflectionException;
 use ReflectionProperty;
 
 #[AsDoctrineListener(event: Events::loadClassMetadata, priority: 255)]
@@ -30,7 +33,7 @@ class TranslatableListener
     private string $fallbackLocale = 'en';
 
     /**
-     * @var array
+     * @var array<string, null|TranslatableMetadata|TranslationMetadata>
      */
     private array $cache = [];
 
@@ -101,7 +104,9 @@ class TranslatableListener
      *
      * @param LoadClassMetadataEventArgs $eventArgs
      *
-     * @return void
+     * @throws MappingException
+     * @throws OrmMappingException
+     * @throws ReflectionException
      */
     public function loadClassMetadata(LoadClassMetadataEventArgs $eventArgs): void
     {
@@ -126,20 +131,22 @@ class TranslatableListener
      *
      * @param string $className
      *
+     * @throws MappingException
+     * @throws ReflectionException
+     *
      * @return null|TranslatableMetadata|TranslationMetadata
      */
-    public function getTranslatableMetadata(string $className): mixed
+    public function getTranslatableMetadata(string $className): TranslatableMetadata|TranslationMetadata|null
     {
         if (array_key_exists($className, $this->cache)) {
             return $this->cache[$className];
         }
 
-        if ($metadata = $this->metadataFactory->getMetadataForClass($className)) {
-            $reflection = new ReflectionClass($className);
+        /** @var null|TranslatableMetadata|TranslationMetadata $metadata */
+        $metadata = $this->metadataFactory->getMetadataForClass($className);
 
-            if (!$reflection->isAbstract()) {
-                $metadata->validate();
-            }
+        if (null !== $metadata && class_exists($className) && !(new ReflectionClass($className))->isAbstract()) {
+            $metadata->validate();
         }
 
         $this->cache[$className] = $metadata;
@@ -150,9 +157,8 @@ class TranslatableListener
     /**
      * Load translations
      *
-     * @param PostLoadEventArgs $args
-     *
-     * @return void
+     * @throws MappingException
+     * @throws ReflectionException
      */
     public function postLoad(PostLoadEventArgs $args): void
     {
@@ -175,19 +181,29 @@ class TranslatableListener
     /**
      * Add mapping data to a translatable entity
      *
-     * @param ClassMetadata $mapping
+     * @param ClassMetadata<object> $mapping
      *
-     * @return void
+     * @throws MappingException
+     * @throws OrmMappingException
+     * @throws ReflectionException
      */
     private function mapTranslatable(ClassMetadata $mapping): void
     {
         $metadata = $this->getTranslatableMetadata($mapping->name);
+
+        if (!$metadata instanceof TranslatableMetadata) {
+            return;
+        }
 
         if ($metadata->targetEntity
             && $metadata->translations
             && !$mapping->hasAssociation($metadata->translations->name)
         ) {
             $targetMetadata = $this->getTranslatableMetadata($metadata->targetEntity);
+
+            if (!$targetMetadata instanceof TranslationMetadata || !$targetMetadata->translatable || !$targetMetadata->locale) {
+                return;
+            }
 
             $mapping->mapOneToMany([
                 'fieldName'     => $metadata->translations->name,
@@ -204,13 +220,19 @@ class TranslatableListener
     /**
      * Add mapping data to a translation entity
      *
-     * @param ClassMetadata $mapping
+     * @param ClassMetadata<object> $mapping
      *
-     * @return void
+     * @throws MappingException
+     * @throws OrmMappingException
+     * @throws ReflectionException
      */
     private function mapTranslation(ClassMetadata $mapping): void
     {
         $metadata = $this->getTranslatableMetadata($mapping->name);
+
+        if (!$metadata instanceof TranslationMetadata) {
+            return;
+        }
 
         // Map translatable relation
         if ($metadata->targetEntity
@@ -219,20 +241,22 @@ class TranslatableListener
         ) {
             $targetMetadata = $this->getTranslatableMetadata($metadata->targetEntity);
 
-            $mapping->mapManyToOne([
-                'fieldName'    => $metadata->translatable->name,
-                'targetEntity' => $metadata->targetEntity,
-                'inversedBy'   => $targetMetadata->translations->name,
-                'joinColumns'  => [[
-                    'name'                 => 'translatable_id',
-                    'referencedColumnName' => $metadata->referencedColumnName,
-                    'onDelete'             => 'CASCADE',
-                    'nullable'             => false,
-                ]],
-            ]);
+            if ($targetMetadata instanceof TranslatableMetadata && $targetMetadata->translations) {
+                $mapping->mapManyToOne([
+                    'fieldName'    => $metadata->translatable->name,
+                    'targetEntity' => $metadata->targetEntity,
+                    'inversedBy'   => $targetMetadata->translations->name,
+                    'joinColumns'  => [[
+                        'name'                 => 'translatable_id',
+                        'referencedColumnName' => $metadata->referencedColumnName,
+                        'onDelete'             => 'CASCADE',
+                        'nullable'             => false,
+                    ]],
+                ]);
+            }
         }
 
-        if (!$metadata->translatable) {
+        if (!$metadata->translatable || !$metadata->locale) {
             return;
         }
 
@@ -264,12 +288,10 @@ class TranslatableListener
     }
 
     /**
-     * Check if an unique constraint has been defined
+     * Check if a unique constraint has been defined
      *
-     * @param ClassMetadata $mapping
-     * @param array         $columns
-     *
-     * @return bool
+     * @param ClassMetadata<object> $mapping
+     * @param list<string>          $columns
      */
     private function hasUniqueConstraint(ClassMetadata $mapping, array $columns): bool
     {
@@ -281,22 +303,18 @@ class TranslatableListener
             return false;
         }
 
-        foreach ($mapping->table['uniqueConstraints'] as $constraint) {
-            if (!array_diff($constraint['columns'], $columns)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(
+            $mapping->table['uniqueConstraints'],
+            static fn (array $constraint): bool => !array_diff($constraint['columns'] ?? [], $columns)
+        );
     }
 
     /**
-     * @param object $object
-     * @param string $property
-     * @param mixed  $value
-     * @param mixed  $class
+     * @param class-string $class
+     *
+     * @throws ReflectionException
      */
-    private function setReflectionPropertyValue($object, $class, string $property, $value): void
+    private function setReflectionPropertyValue(object $object, string $class, string $property, mixed $value): void
     {
         $reflection = new ReflectionProperty($class, $property);
         $reflection->setValue($object, $value);

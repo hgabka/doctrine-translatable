@@ -16,18 +16,21 @@ use Hgabka\Doctrine\Translatable\TranslationInterface;
 use Metadata\ClassMetadata;
 use Metadata\Driver\DriverInterface;
 use ReflectionClass;
+use ReflectionException;
 
 /**
  * Load translation metadata from annotations
  */
-class AnnotationDriver implements DriverInterface
+readonly class AnnotationDriver implements DriverInterface
 {
-    public function __construct(private readonly Reader $reader)
+    public function __construct(private Reader $reader)
     {
     }
 
     /**
-     * {@inheritdoc}
+     * @param ReflectionClass<object> $class
+     *
+     * @throws ReflectionException
      */
     public function loadMetadataForClass(ReflectionClass $class): ?ClassMetadata
     {
@@ -45,7 +48,7 @@ class AnnotationDriver implements DriverInterface
     /**
      * Load metadata for a translatable class
      *
-     * @param ReflectionClass $class
+     * @param ReflectionClass<object> $class
      *
      * @return TranslatableMetadata
      */
@@ -84,7 +87,7 @@ class AnnotationDriver implements DriverInterface
     /**
      * Load metadata for a translation class
      *
-     * @param ReflectionClass $class
+     * @param ReflectionClass<object> $class
      *
      * @return TranslationMetadata
      */

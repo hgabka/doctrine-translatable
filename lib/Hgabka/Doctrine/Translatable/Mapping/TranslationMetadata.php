@@ -13,6 +13,11 @@ use Metadata\MergeableInterface;
  */
 class TranslationMetadata extends MergeableClassMetadata
 {
+    /**
+     * @var array<string, PropertyMetadata>
+     */
+    public $propertyMetadata = [];
+
     public ?string $targetEntity = null;
 
     public string $referencedColumnName = 'id';
@@ -24,7 +29,7 @@ class TranslationMetadata extends MergeableClassMetadata
     /**
      * Validate the metadata
      *
-     * @return void
+     * @throws MappingException
      */
     public function validate(): void
     {
@@ -45,9 +50,6 @@ class TranslationMetadata extends MergeableClassMetadata
         }
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function merge(MergeableInterface $object): void
     {
         if (!$object instanceof self) {
@@ -73,9 +75,6 @@ class TranslationMetadata extends MergeableClassMetadata
         }
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function serialize(): string
     {
         return serialize([
@@ -87,9 +86,6 @@ class TranslationMetadata extends MergeableClassMetadata
         ]);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function unserialize($str): void
     {
         [

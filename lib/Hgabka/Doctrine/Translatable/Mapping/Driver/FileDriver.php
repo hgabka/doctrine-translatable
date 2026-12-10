@@ -6,28 +6,36 @@ use Doctrine\Persistence\Mapping\Driver\FileLocator;
 use Doctrine\Persistence\Mapping\MappingException;
 use Hgabka\Doctrine\Translatable\Mapping\TranslatableMetadata;
 use Hgabka\Doctrine\Translatable\Mapping\TranslationMetadata;
+use Hgabka\Doctrine\Translatable\TranslatableInterface;
+use Hgabka\Doctrine\Translatable\TranslationInterface;
 use Metadata\ClassMetadata;
 use Metadata\Driver\DriverInterface;
 use ReflectionClass;
+use ReflectionException;
 
 /**
  * FileDriver provides the base methods to read mapping information from a file.
  *
  * @author Joris van de Sande <joris.van.de.sande@freshheads.com>
  */
-abstract class FileDriver implements DriverInterface
+abstract readonly class FileDriver implements DriverInterface
 {
-    public function __construct(protected readonly FileLocator $locator)
+    public function __construct(protected FileLocator $locator)
     {
     }
 
+    /**
+     * @param ReflectionClass<object> $class
+     *
+     * @throws ReflectionException
+     */
     public function loadMetadataForClass(ReflectionClass $class): ?ClassMetadata
     {
-        if ($class->implementsInterface('Hgabka\\Doctrine\\Translatable\\TranslatableInterface')) {
+        if ($class->implementsInterface(TranslatableInterface::class)) {
             return $this->loadTranslatableMetadata($class->name, $this->readMapping($class->name));
         }
 
-        if ($class->implementsInterface('Hgabka\\Doctrine\\Translatable\\TranslationInterface')) {
+        if ($class->implementsInterface(TranslationInterface::class)) {
             return $this->loadTranslationMetadata($class->name, $this->readMapping($class->name));
         }
 

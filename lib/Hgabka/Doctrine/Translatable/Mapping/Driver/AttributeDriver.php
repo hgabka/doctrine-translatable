@@ -15,12 +15,15 @@ use Hgabka\Doctrine\Translatable\TranslationInterface;
 use Metadata\ClassMetadata;
 use Metadata\Driver\DriverInterface;
 use ReflectionClass;
+use ReflectionException;
 use ReflectionProperty;
 
 class AttributeDriver implements DriverInterface
 {
     /**
-     * {@inheritdoc}
+     * @param ReflectionClass<object> $class
+     *
+     * @throws ReflectionException
      */
     public function loadMetadataForClass(ReflectionClass $class): ?ClassMetadata
     {
@@ -35,6 +38,13 @@ class AttributeDriver implements DriverInterface
         return null;
     }
 
+    /**
+     * @template T of object
+     *
+     * @param class-string<T> $name
+     *
+     * @return null|T
+     */
     private function getPropertyAttribute(ReflectionProperty $property, string $name): ?object
     {
         $attributes = $property->getAttributes($name);
@@ -53,7 +63,7 @@ class AttributeDriver implements DriverInterface
     /**
      * Load metadata for a translatable class
      *
-     * @param ReflectionClass $class
+     * @param ReflectionClass<object> $class
      *
      * @return TranslatableMetadata
      */
@@ -92,7 +102,7 @@ class AttributeDriver implements DriverInterface
     /**
      * Load metadata for a translation class
      *
-     * @param ReflectionClass $class
+     * @param ReflectionClass<object> $class
      *
      * @return TranslationMetadata
      */
