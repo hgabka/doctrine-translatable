@@ -87,6 +87,6 @@ class TranslationTest extends TestCase
 
     private function translation(string $locale): ArticleTranslation
     {
-        return (new ArticleTranslation())->setLocale($locale);
+        return new ArticleTranslation()->setLocale($locale);
     }
 }

@@ -77,7 +77,7 @@ class MetadataTest extends TestCase
     public function testMergeRejectsOtherMetadataTypes(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        (new TranslatableMetadata(Article::class))->merge(new TranslationMetadata(ArticleTranslation::class));
+        new TranslatableMetadata(Article::class)->merge(new TranslationMetadata(ArticleTranslation::class));
     }
 
     public function testTranslationMetadataSerializationRoundTrip(): void
@@ -94,6 +94,6 @@ class MetadataTest extends TestCase
 
     private function load(string $class)
     {
-        return (new AttributeDriver())->loadMetadataForClass(new ReflectionClass($class));
+        return new AttributeDriver()->loadMetadataForClass(new ReflectionClass($class));
     }
 }
