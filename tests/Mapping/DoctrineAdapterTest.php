@@ -49,7 +49,7 @@ class DoctrineAdapterTest extends TestCase
         $driver = DoctrineAdapter::getFromMetadataDriver($chain);
 
         $this->assertInstanceOf(DriverChain::class, $driver);
-        $drivers = (new ReflectionClass($driver))->getProperty('drivers')->getValue($driver);
+        $drivers = new ReflectionClass($driver)->getProperty('drivers')->getValue($driver);
         $this->assertCount(1, $drivers);
         $this->assertInstanceOf(AttributeDriver::class, $drivers[0]);
     }
