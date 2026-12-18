@@ -11,6 +11,8 @@ use Hgabka\Doctrine\Translatable\TranslationInterface;
  *
  * @template T of TranslationInterface
  */
+// the trait is for the applications: nothing in the library itself uses it
+// @phpstan-ignore trait.unused
 trait TranslatableTrait
 {
     /**

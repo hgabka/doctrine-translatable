@@ -18,6 +18,8 @@ use function in_array;
  *
  * @template T of TranslatableInterface
  */
+// the trait is for the applications: nothing in the library itself uses it
+// @phpstan-ignore trait.unused
 trait TranslationTrait
 {
     /**
