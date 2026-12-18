@@ -5,12 +5,14 @@ namespace Hgabka\Doctrine\Translatable\Tests\Fixtures;
 use Doctrine\ORM\Mapping as ORM;
 use Hgabka\Doctrine\Translatable\Annotation as Hgabka;
 use Hgabka\Doctrine\Translatable\Entity\TranslationTrait;
-use Hgabka\Doctrine\Translatable\TranslatableInterface;
 use Hgabka\Doctrine\Translatable\TranslationInterface;
 
 #[ORM\Entity]
 class ArticleTranslation implements TranslationInterface
 {
+    /**
+     * @use TranslationTrait<Article>
+     */
     use TranslationTrait;
 
     #[ORM\Column(type: 'string', nullable: true)]
@@ -20,7 +22,7 @@ class ArticleTranslation implements TranslationInterface
     protected array $tags = [];
 
     #[Hgabka\Translatable(targetEntity: Article::class)]
-    private ?TranslatableInterface $translatable = null;
+    private ?Article $translatable = null;
 
     public function getTitle(): ?string
     {

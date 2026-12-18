@@ -118,3 +118,9 @@ vendor/bin/phpunit
 ## 8.10.0
 
 - Kódkarbantartás: típusok és docblockok, PHPStan 5-7. szint hibamentes, `new` zárójelek nélkül (PHP 8.4), importok a teljes osztálynevek helyett.
+
+## 8.11.0
+
+- A `TranslatableInterface` és a `TranslationInterface` generikus (`@template`), a `TranslatableInterface` a `getTranslations(): Collection` metódust is előírja. Az `addTranslation()`, `removeTranslation()`, `setLocale()` és `setTranslatable()` `@return $this`.
+- A `TranslatableTrait<T>` és a `TranslationTrait<T>` sablonok: a használó osztály a `@use TranslatableTrait<MyTranslation>`, illetve `@use TranslationTrait<MyEntity>` doc-ban mondja meg a konkrét típust, így a metódusok pontos típust adnak (PHPStan 7-es szinten is hibamentes). Az `AbstractTranslatable<T>` és az `AbstractTranslation<T>` is generikus.
+- **Nem visszafelé kompatibilis:** a `getTranslations()` mindig `Collection` (nem `Collection|array|null`), ezért a `$translations` property `Collection` típusú és a konstruktorban inicializált; a fordítás oldalán a `$translatable` a konkrét entitás típusú (pl. `?Article`). A nyelv nélküli fordítás hozzáfűződik a gyűjteményhez, nem `null` kulccsal kerül bele.

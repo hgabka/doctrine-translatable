@@ -12,13 +12,19 @@ use Hgabka\Doctrine\Translatable\TranslatableInterface;
 #[ORM\Entity]
 class Article implements TranslatableInterface
 {
+    /**
+     * @use TranslatableTrait<ArticleTranslation>
+     */
     use TranslatableTrait;
 
     #[ORM\Id, ORM\GeneratedValue, ORM\Column(type: 'integer')]
     protected ?int $id = null;
 
+    /**
+     * @var Collection<int|string, ArticleTranslation>
+     */
     #[Hgabka\Translations(targetEntity: ArticleTranslation::class)]
-    private Collection|array|null $translations = null;
+    private Collection $translations;
 
     #[Hgabka\CurrentLocale]
     private ?string $currentLocale = null;
