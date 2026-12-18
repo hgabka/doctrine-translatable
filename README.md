@@ -124,3 +124,8 @@ vendor/bin/phpunit
 - A `TranslatableInterface` és a `TranslationInterface` generikus (`@template`), a `TranslatableInterface` a `getTranslations(): Collection` metódust is előírja. Az `addTranslation()`, `removeTranslation()`, `setLocale()` és `setTranslatable()` `@return $this`.
 - A `TranslatableTrait<T>` és a `TranslationTrait<T>` sablonok: a használó osztály a `@use TranslatableTrait<MyTranslation>`, illetve `@use TranslationTrait<MyEntity>` doc-ban mondja meg a konkrét típust, így a metódusok pontos típust adnak (PHPStan 7-es szinten is hibamentes). Az `AbstractTranslatable<T>` és az `AbstractTranslation<T>` is generikus.
 - **Nem visszafelé kompatibilis:** a `getTranslations()` mindig `Collection` (nem `Collection|array|null`), ezért a `$translations` property `Collection` típusú és a konstruktorban inicializált; a fordítás oldalán a `$translatable` a konkrét entitás típusú (pl. `?Article`). A nyelv nélküli fordítás hozzáfűződik a gyűjteményhez, nem `null` kulccsal kerül bele.
+
+## 8.11.1
+
+- A `TranslatableTrait` és a `TranslationTrait` `trait.unused` jelzése dokumentált kivétel (a trait az alkalmazásoknak készült).
+- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
