@@ -5,3 +5,5 @@ parameters:
     level: 7
     paths:
         - lib
+        # the traits are used by the fixtures only
+        - tests
