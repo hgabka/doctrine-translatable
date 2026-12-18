@@ -9,6 +9,10 @@ use Hgabka\Doctrine\Translatable\TranslationInterface;
 
 /**
  * @ORM\MappedSuperclass
+ *
+ * @template T of TranslatableInterface
+ *
+ * @implements TranslationInterface<T>
  */
 #[ORM\MappedSuperclass]
 abstract class AbstractTranslation implements TranslationInterface
@@ -31,6 +35,8 @@ abstract class AbstractTranslation implements TranslationInterface
      * Translatable model
      *
      * Mapping provided by implementation
+     *
+     * @var null|T
      */
     protected ?TranslatableInterface $translatable = null;
 
@@ -58,7 +64,7 @@ abstract class AbstractTranslation implements TranslationInterface
     /**
      * Get the translatable object
      *
-     * @return TranslatableInterface
+     * @return null|T
      */
     public function getTranslatable(): ?TranslatableInterface
     {
@@ -68,9 +74,9 @@ abstract class AbstractTranslation implements TranslationInterface
     /**
      * Set the translatable object
      *
-     * @param TranslatableInterface $translatable
+     * @param null|T $translatable
      *
-     * @return self
+     * @return $this
      */
     public function setTranslatable(?TranslatableInterface $translatable = null): self
     {
@@ -107,7 +113,7 @@ abstract class AbstractTranslation implements TranslationInterface
      *
      * @param string $locale
      *
-     * @return self
+     * @return $this
      */
     public function setLocale(?string $locale): self
     {

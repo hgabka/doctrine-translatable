@@ -32,6 +32,22 @@ class TranslationTest extends TestCase
         $this->assertCount(1, $article->getTranslations());
     }
 
+    public function testATranslationWithoutALocaleIsAppendedNotKeyedByNull(): void
+    {
+        $article = new Article();
+        $translation = $this->translation('hu')->setLocale(null);
+
+        $article->addTranslation($translation);
+
+        $this->assertSame([0 => $translation], $article->getTranslations()->toArray());
+        $this->assertSame($article, $translation->getTranslatable());
+    }
+
+    public function testTheTranslationsAreAlwaysACollection(): void
+    {
+        $this->assertCount(0, (new Article())->getTranslations());
+    }
+
     public function testRemoveTranslationDetachesOwner(): void
     {
         $article = new Article();

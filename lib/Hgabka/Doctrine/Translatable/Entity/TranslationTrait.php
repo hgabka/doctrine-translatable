@@ -12,6 +12,12 @@ use ReflectionException;
 use function count;
 use function in_array;
 
+/**
+ * The using class has the $translatable property (typed with its translatable class, the mapping is provided by the
+ * Translatable attribute), and names that class with "@use TranslationTrait<MyEntity>".
+ *
+ * @template T of TranslatableInterface
+ */
 trait TranslationTrait
 {
     /**
@@ -46,7 +52,7 @@ trait TranslationTrait
     /**
      * Get the translatable object
      *
-     * @return TranslatableInterface
+     * @return null|T
      */
     public function getTranslatable(): ?TranslatableInterface
     {
@@ -56,7 +62,7 @@ trait TranslationTrait
     /**
      * Set the translatable object
      *
-     * @param TranslatableInterface $translatable
+     * @param null|T $translatable
      *
      * @return self
      */
