@@ -6,4 +6,4 @@ parameters:
     paths:
         - lib
         # the traits are used by the fixtures only
-        - tests
+        - tests/Fixtures
