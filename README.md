@@ -2,7 +2,7 @@
 
 Doctrine ORM kiegészítés fordítható entitásokhoz. Az elv: egy ún. *translatable* entitás tárolja a nyelvfüggetlen adatokat, a nyelvfüggő mezők pedig egy külön *translation* entitásba kerülnek (soronként egy nyelv). A kapcsolatokat (OneToMany / ManyToOne), a `locale` mezőt és az egyedi indexet (`translatable_id` + `locale`) a könyvtár automatikusan felmapeli a `loadClassMetadata` eseményen, így az entitásokban nem kell kézzel megírni őket.
 
-Symfony integrációhoz használd a [`hgabka/doctrine-translatable-bundle`](../doctrine-translatable-bundle) csomagot.
+Symfony integrációhoz használd a [`hgabka/doctrine-translatable-bundle`](https://github.com/hgabka/doctrine-translatable-bundle) csomagot.
 
 ## Telepítés
 
@@ -10,7 +10,7 @@ Symfony integrációhoz használd a [`hgabka/doctrine-translatable-bundle`](../d
 composer require hgabka/doctrine-translatable
 ```
 
-Követelmények: PHP ≥ 8.0.3, `doctrine/persistence` ^4, `doctrine/collections` ^2, `doctrine/common` ^3, `jms/metadata`. Namespace: `Hgabka\Doctrine\Translatable` (PSR-0, `lib/`).
+Követelmények: PHP ≥ 8.4, `doctrine/persistence` ^4, `doctrine/collections` ^2, `doctrine/common` ^3, `jms/metadata`. Namespace: `Hgabka\Doctrine\Translatable` (PSR-0, `lib/`).
 
 ### Repók
 
