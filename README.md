@@ -111,13 +111,10 @@ composer install
 vendor/bin/phpunit
 ```
 
-## 8.9.4
+## 8.11.1
 
-- Típusos driverek, metadata és filter. Javítások: az `XmlDriver` `referenced-column-name` alapértelmezése (`'id'`) egy string cast mögött halott volt; a `FileDriver` dinamikus property-t használt; a `TranslatableFilter` `trim` opcióját figyelmen kívül hagyta; halott `method_exists` ágak.
-
-## 8.10.0
-
-- Kódkarbantartás: típusok és docblockok, PHPStan 5-7. szint hibamentes, `new` zárójelek nélkül (PHP 8.4), importok a teljes osztálynevek helyett.
+- A `TranslatableTrait` és a `TranslationTrait` `trait.unused` jelzése dokumentált kivétel (a trait az alkalmazásoknak készült).
+- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
 
 ## 8.11.0
 
@@ -125,7 +122,10 @@ vendor/bin/phpunit
 - A `TranslatableTrait<T>` és a `TranslationTrait<T>` sablonok: a használó osztály a `@use TranslatableTrait<MyTranslation>`, illetve `@use TranslationTrait<MyEntity>` doc-ban mondja meg a konkrét típust, így a metódusok pontos típust adnak (PHPStan 7-es szinten is hibamentes). Az `AbstractTranslatable<T>` és az `AbstractTranslation<T>` is generikus.
 - **Nem visszafelé kompatibilis:** a `getTranslations()` mindig `Collection` (nem `Collection|array|null`), ezért a `$translations` property `Collection` típusú és a konstruktorban inicializált; a fordítás oldalán a `$translatable` a konkrét entitás típusú (pl. `?Article`). A nyelv nélküli fordítás hozzáfűződik a gyűjteményhez, nem `null` kulccsal kerül bele.
 
-## 8.11.1
+## 8.10.0
 
-- A `TranslatableTrait` és a `TranslationTrait` `trait.unused` jelzése dokumentált kivétel (a trait az alkalmazásoknak készült).
-- Új: GitHub Actions CI (tesztek és PHPStan 7-es szint), a fejlesztői függőségek között a vizsgált csomagokkal.
+- Kódkarbantartás: típusok és docblockok, PHPStan 5-7. szint hibamentes, `new` zárójelek nélkül (PHP 8.4), importok a teljes osztálynevek helyett.
+
+## 8.9.4
+
+- Típusos driverek, metadata és filter. Javítások: az `XmlDriver` `referenced-column-name` alapértelmezése (`'id'`) egy string cast mögött halott volt; a `FileDriver` dinamikus property-t használt; a `TranslatableFilter` `trim` opcióját figyelmen kívül hagyta; halott `method_exists` ágak.
